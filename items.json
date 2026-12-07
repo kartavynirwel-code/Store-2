@@ -1,0 +1,31 @@
+[
+{"cat":"🌾 Atta Chawal Daal","bg":"#fff3d6","items":[
+["Aashirvaad Atta","5 kg",265,290,"🌾"],["Aashirvaad Atta","10 kg",480,520,"🌾"],["Fortune Chakki Fresh Atta","5 kg",250,275,"🌾"],
+["India Gate Basmati Rice","1 kg",125,145,"🍚"],["Daawat Rozana Basmati","1 kg",95,110,"🍚"],["Kolam Chawal","1 kg",70,80,"🍚"],
+["Tata Sampann Toor Dal","1 kg",165,185,"🫘"],["Moong Dhuli Dal","500 g",70,80,"🫘"],["Chana Dal","1 kg",98,110,"🫘"],["Masoor Dal","1 kg",90,100,"🫘"],
+["Poha (Indori)","500 g",38,45,"🥣"],["Besan","500 g",55,60,"🟡"],["Suji","500 g",35,40,"🌾"],["Madhur Sugar","1 kg",48,52,"🧂"]]},
+{"cat":"🥛 Doodh Dahi Bread","bg":"#e6f4ff","items":[
+["Sanchi Doodh","500 ml",30,0,"🥛"],["Sanchi Gold Doodh","500 ml",33,0,"🥛"],["Amul Taaza Doodh","500 ml",29,0,"🥛"],["Amul Masti Dahi","400 g",40,45,"🥣"],
+["Amul Butter","100 g",62,64,"🧈"],["Amul Paneer","200 g",90,100,"🧀"],["Amul Cheese Slices","200 g",125,140,"🧀"],
+["Britannia Bread","400 g",45,0,"🍞"],["Ande","6 pcs",48,55,"🥚"]]},
+{"cat":"🌶️ Masale aur Tel","bg":"#ffe9d6","items":[
+["Tata Salt","1 kg",28,30,"🧂"],["Fortune Soyabean Tel","1 L",140,160,"🛢️"],["Fortune Kachi Ghani Sarson Tel","1 L",165,185,"🛢️"],["Saffola Gold Tel","1 L",185,205,"🛢️"],
+["Amul Ghee","500 ml",340,360,"🫕"],["Everest Haldi","100 g",32,35,"🟡"],["Everest Lal Mirch","100 g",52,58,"🌶️"],["MDH Deggi Mirch","100 g",82,92,"🌶️"],
+["Everest Garam Masala","100 g",82,90,"🫙"],["MDH Chana Masala","100 g",78,85,"🫙"],["Everest Kitchen King","100 g",78,85,"🫙"],["Jeera","100 g",55,60,"🫙"]]},
+{"cat":"🍪 Snacks aur Biscuit","bg":"#fff0c2","items":[
+["Parle-G Biscuit","250 g",25,0,"🍪"],["Britannia Good Day Cashew","200 g",40,45,"🍪"],["Britannia Marie Gold","250 g",35,40,"🍪"],["Hide & Seek","100 g",30,35,"🍪"],
+["Maggi Noodles","4 pack",56,60,"🍜"],["Maggi Masala","70 g",14,0,"🍜"],["Lay's Classic Salted","52 g",20,0,"🥔"],["Kurkure Masala Munch","90 g",20,0,"🌽"],
+["Haldiram's Aloo Bhujia","200 g",55,60,"🥨"],["Ratlami Sev","400 g",100,120,"🥨"],["Cadbury Dairy Milk","50 g",50,0,"🍫"]]},
+{"cat":"🥤 Cold Drink aur Juice","bg":"#e8ecf5","items":[
+["Thums Up","750 ml",40,0,"🥤"],["Coca-Cola","750 ml",40,0,"🥤"],["Sprite","750 ml",40,0,"🥤"],["Maaza Aam","600 ml",40,0,"🥭"],
+["Real Fruit Juice Mixed","1 L",120,130,"🧃"],["Bisleri Paani","1 L",20,0,"💧"]]},
+{"cat":"☕ Chai Coffee","bg":"#f3e8dc","items":[
+["Tata Tea Premium","250 g",130,145,"🍵"],["Red Label Chai","250 g",125,135,"🍵"],["Wagh Bakri Chai","250 g",140,150,"🍵"],
+["Nescafe Classic","45 g",160,175,"☕"],["Bournvita","500 g",235,255,"🥛"]]},
+{"cat":"🧺 Saaf-Safai","bg":"#e3efff","items":[
+["Surf Excel Easy Wash","1 kg",140,155,"🧺"],["Tide Plus","1 kg",115,125,"🧺"],["Rin Bar","250 g",30,0,"🧼"],["Vim Bar","200 g",20,0,"🧽"],
+["Vim Liquid","500 ml",99,110,"🧴"],["Harpic","500 ml",99,110,"🚽"],["Lizol Floor Cleaner","500 ml",99,115,"🧹"]]},
+{"cat":"🧴 Personal Care","bg":"#eaf8d8","items":[
+["Lifebuoy Soap","100 g",30,0,"🧼"],["Dettol Soap","125 g",52,60,"🧼"],["Lux Soap","100 g",40,45,"🧼"],["Colgate Strong Teeth","100 g",55,60,"🪥"],
+["Parachute Coconut Oil","200 ml",95,105,"🥥"],["Clinic Plus Shampoo","340 ml",190,215,"🧴"]]}
+]
