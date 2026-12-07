@@ -1,18 +1,32 @@
-// Chalao: node build.js   ->  dist/index.html banegi (.env + items.json + template.html se)
+// Chalao: node build.js   ->  dist/index.html banegi (.env/env vars + items.json + template.html se)
 const fs = require("fs"), path = require("path");
 const read = f => fs.readFileSync(path.resolve(__dirname, f), "utf8");
+
+// 1) Local .env (optional, Render pe nahi hoga)
 const E = {};
-read(".env").split(/\r?\n/).forEach(l => {
-  l = l.trim(); const i = l.indexOf("=");
-  if (!l || l[0] === "#" || i < 0) return;
-  E[l.slice(0, i).trim()] = l.slice(i + 1).trim().replace(/^(['"])(.*)\1$/, "$2");
-});
+const envFile = path.resolve(__dirname, ".env");
+if (fs.existsSync(envFile)) {
+  read(".env").split(/\r?\n/).forEach(l => {
+    l = l.trim(); const i = l.indexOf("=");
+    if (!l || l[0] === "#" || i < 0) return;
+    E[l.slice(0, i).trim()] = l.slice(i + 1).trim().replace(/^(['"])(.*)\1$/, "$2");
+  });
+}
+
+// 2) Render / system environment variables ko priority
+for (const k of [
+  "SHOP_NAME", "WHATSAPP", "CALL_NUMBER", "DELIVERY_TIME", "AREA",
+  "MIN_ORDER", "DELIVERY_CHARGE", "FREE_ABOVE", "CLOSED", "CLOSED_MSG", "STORE_LINK"
+]) {
+  if (process.env[k] !== undefined && process.env[k] !== "") E[k] = process.env[k];
+}
+
 const num = (k, d) => E[k] === undefined || E[k] === "" ? d : Number(E[k]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const digits = s => String(s || "").replace(/\D/g, "").slice(-10);
 
 const whatsapp = digits(E.WHATSAPP);
-if (whatsapp.length !== 10) throw new Error(".env mein WHATSAPP 10 ank ka hona chahiye");
+if (whatsapp.length !== 10) throw new Error("WHATSAPP (10 ank ka) .env ya Render Environment variables mein set karo");
 const call = digits(E.CALL_NUMBER) || whatsapp;
 
 let n = 0; const categories = [], items = [];
