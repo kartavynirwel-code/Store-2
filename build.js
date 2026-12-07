@@ -1,39 +1,45 @@
-// Chalao: node build.js   ->  dist/index.html banegi (.env/env vars + items.json + template.html se)
+// Chalao: node build.js -> dist/index.html + dist/images (.env/Render env vars + items.json + template.html + images/ se)
 const fs = require("fs"), path = require("path");
 const read = f => fs.readFileSync(path.resolve(__dirname, f), "utf8");
 
-// 1) Local .env (optional, Render pe nahi hoga)
+// 1) Local .env (optional; Render pe nahi hoga)
 const E = {};
-const envFile = path.resolve(__dirname, ".env");
-if (fs.existsSync(envFile)) {
+if (fs.existsSync(path.resolve(__dirname, ".env"))) {
   read(".env").split(/\r?\n/).forEach(l => {
     l = l.trim(); const i = l.indexOf("=");
     if (!l || l[0] === "#" || i < 0) return;
     E[l.slice(0, i).trim()] = l.slice(i + 1).trim().replace(/^(['"])(.*)\1$/, "$2");
   });
 }
-
-// 2) Render / system environment variables ko priority
-for (const k of [
-  "SHOP_NAME", "WHATSAPP", "CALL_NUMBER", "DELIVERY_TIME", "AREA",
-  "MIN_ORDER", "DELIVERY_CHARGE", "FREE_ABOVE", "CLOSED", "CLOSED_MSG", "STORE_LINK"
-]) {
+// 2) Render ke Environment variables ko priority
+for (const k of ["SHOP_NAME","WHATSAPP","CALL_NUMBER","DELIVERY_TIME","AREA","MIN_ORDER","DELIVERY_CHARGE","FREE_ABOVE","CLOSED","CLOSED_MSG","STORE_LINK"])
   if (process.env[k] !== undefined && process.env[k] !== "") E[k] = process.env[k];
-}
 
 const num = (k, d) => E[k] === undefined || E[k] === "" ? d : Number(E[k]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const digits = s => String(s || "").replace(/\D/g, "").slice(-10);
+const slug = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 const whatsapp = digits(E.WHATSAPP);
 if (whatsapp.length !== 10) throw new Error("WHATSAPP (10 ank ka) .env ya Render Environment variables mein set karo");
 const call = digits(E.CALL_NUMBER) || whatsapp;
 
-let n = 0; const categories = [], items = [];
+// Photo: images/ me "naam-unit" ya "naam" wali file dhoondho. Asli photo (jpg/png/webp) ko SVG se pehle priority.
+const imgDir = path.resolve(__dirname, "images");
+const findPhoto = (name, unit) => {
+  for (const base of [slug(name + " " + unit), slug(name)])
+    for (const ext of ["webp", "jpg", "jpeg", "png", "svg"])
+      if (fs.existsSync(path.join(imgDir, base + "." + ext))) return "images/" + base + "." + ext;
+  return "";
+};
+
+let n = 0, withPhoto = 0; const categories = [], items = [];
 for (const c of JSON.parse(read("items.json"))) {
   categories.push(c.cat);
-  for (const [name, unit, price, mrp, emoji, out] of c.items)
-    items.push({ id: "i" + (++n), name, unit, price, mrp: mrp || 0, cat: c.cat, emoji, bg: c.bg, photo: "", out: !!out });
+  for (const [name, unit, price, mrp, emoji, out] of c.items) {
+    const photo = findPhoto(name, unit); if (photo) withPhoto++;
+    items.push({ id: "i" + (++n), name, unit, price, mrp: mrp || 0, cat: c.cat, emoji, bg: c.bg, photo, out: !!out });
+  }
 }
 const cfg = {
   shopName: E.SHOP_NAME || "Meri Dukaan", whatsapp,
@@ -62,6 +68,10 @@ html = html
   .replace("</nav>", () => "</nav>\n" + strip)
   .replace("</main>", () => "</main>\n" + foot);
 if (html === before) throw new Error("template.html mein cfg block nahi mila");
-fs.mkdirSync(path.join(__dirname, "dist"), { recursive: true });
-fs.writeFileSync(path.join(__dirname, "dist", "index.html"), html);
-console.log(`Ho gaya: dist/index.html (${items.length} items, ${categories.length} categories)`);
+
+const dist = path.join(__dirname, "dist");
+fs.rmSync(dist, { recursive: true, force: true });
+fs.mkdirSync(dist, { recursive: true });
+fs.writeFileSync(path.join(dist, "index.html"), html);
+if (fs.existsSync(imgDir)) fs.cpSync(imgDir, path.join(dist, "images"), { recursive: true });
+console.log(`Ho gaya: dist/index.html (${items.length} items, ${categories.length} categories, ${withPhoto} photos)`);
