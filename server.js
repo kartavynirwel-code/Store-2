@@ -1,6 +1,6 @@
 // Chalao: npm run build && npm start
 // Public site: /     Admin: /admin  (password = ADMIN_PASSWORD)
-const http = require("http"), fs = require("fs"), path = require("path"), crypto = require("crypto");
+const http = require("http"), fs = require("fs"), path = require("path"), crypto = require("crypto"), zlib = require("zlib");
 
 // local .env (Render par Environment variables use hote hain)
 try {
@@ -33,7 +33,7 @@ async function saveState(s) {
   else fs.writeFileSync(FILE, body);
 }
 
-let state = null, cache = null;
+let state = null, cache = null, gz = null;
 const current = () => ({
   closed: state ? !!state.closed : !!base.closed,
   closedMsg: state ? state.closedMsg : base.closedMsg,
@@ -43,7 +43,7 @@ const current = () => ({
 const menu = () => ({ ...base, ...current() });
 function page(owner) {
   if (owner) return dist.replace(CFG_RE, (a, o, c) => o + "\n" + JSON.stringify({ ...menu(), ownerOk: true }, null, 2).replace(/</g, "\\u003c") + "\n" + c);
-  if (!cache) cache = dist.replace(CFG_RE, (a, o, c) => o + "\n" + JSON.stringify(menu(), null, 2).replace(/</g, "\\u003c") + "\n" + c);
+  if (!cache) { gz = null; cache = dist.replace(CFG_RE, (a, o, c) => o + "\n" + JSON.stringify(menu(), null, 2).replace(/</g, "\\u003c") + "\n" + c); }
   return cache;
 }
 
@@ -92,7 +92,15 @@ http.createServer(async (req, res) => {
   try {
     if (req.method === "GET" && url === "/healthz") return send(res, 200, "ok", "text/plain");
     if (req.method === "GET" && url === "/api/menu") return send(res, 200, menu());
-    if (req.method === "GET" && (url === "/" || url === "/index.html")) return send(res, 200, page(), "text/html");
+    if (req.method === "GET" && (url === "/" || url === "/index.html")) {
+      const html = page();
+      if (/\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
+        gz = gz || zlib.gzipSync(html);
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Content-Encoding": "gzip", "Vary": "Accept-Encoding", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" });
+        return res.end(gz);
+      }
+      return send(res, 200, html, "text/html");
+    }
     if (req.method === "GET" && (url === "/admin" || url === "/admin/")) return send(res, 200, adminHtml, "text/html", { "X-Robots-Tag": "noindex" });
 
     if (url.startsWith("/admin/")) {
