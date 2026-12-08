@@ -269,7 +269,7 @@ body:has(.cartbar:not([hidden])) .callfab{bottom:calc(100px + env(safe-area-inse
 
 <div class="overlay" id="owner" hidden>
   <div class="sheet" role="dialog" aria-label="Owner panel">
-    <div class="sheethead"><h2>⚙️ Owner Panel</h2><button class="x" type="button" data-close="owner" aria-label="Band karo">✕</button></div>
+    <div class="sheethead"><h2>🔳 QR Poster</h2><button class="x" type="button" data-close="owner" aria-label="Band karo">✕</button></div>
     <div class="body" id="ownerBody"></div>
   </div>
 </div>
@@ -583,41 +583,15 @@ function itemEditor(it, i, open){
   </details>`;
 }
 
-function renderOwner(openIndex){
-  const body = $("ownerBody"), scroll = body.scrollTop;
+function renderOwner(){
+  const body = $("ownerBody");
   body.innerHTML = `
     <div class="box">
-      <h3>Dukaan ki setting</h3>
-      ${field("Dukaan ka naam", "shopName")}
-      ${field("WhatsApp number (10 ank)", "whatsapp", "tel")}
-      ${field("Delivery time", "deliveryTime")}
-      ${field("Delivery area", "area")}
-      <div class="two">
-        ${field("Minimum order ₹", "minOrder", "number")}
-        ${field("Delivery charge ₹", "deliveryCharge", "number")}
-        ${field("Free delivery ₹ se (0 = band)", "freeAbove", "number")}
-      </div>
-      <label class="check"><input type="checkbox" data-c="closed" ${draft.closed ? "checked" : ""}> Dukaan BAND hai</label>
-      ${field("Band hone ka message", "closedMsg")}
-      <label class="field">Store ka link (QR ke liye)<input data-c="storeLink" type="url" placeholder="https://..." value="${esc(draft.storeLink || defaultLink())}"></label>
-    </div>
-    <div class="box">
-      <h3>Categories</h3>
-      ${draft.categories.map((c, i) => `<div class="catrow"><span>${esc(c)}</span><button type="button" class="btn red" data-delcat="${i}">Hatao</button></div>`).join("")}
-      <div class="addrow"><input id="newCat" placeholder="Nayi category"><button type="button" class="btn sec" id="addCat">Jodo</button></div>
-    </div>
-    <div class="box">
-      <h3>Items (${draft.items.length})</h3>
-      <button type="button" class="btn sec" id="addItem" style="margin-bottom:10px">+ Naya item</button>
-      ${draft.items.map((it, i) => itemEditor(it, i, i === openIndex)).join("")}
-    </div>
-    <div class="box actions">
-      <button type="button" class="btn sec" id="preview">👁️ Preview</button>
-      <button type="button" class="btn pri" id="download">⬇️ Nayi file download</button>
-      <button type="button" class="btn yel" id="qrBtn">🔳 QR poster</button>
-      <p class="msg">Preview sirf aapke phone par dikhta hai. Customers ko badlav tabhi dikhega jab nayi file hosting par upload karoge.</p>
+      <h3>QR poster</h3>
+      <label class="field">Store ka link (QR mein yahi aayega)<input data-c="storeLink" type="url" placeholder="https://..." value="${esc(draft.storeLink || defaultLink())}"></label>
+      <button type="button" class="btn yel" id="qrBtn">🔳 QR poster banao</button>
+      <p class="msg">Items, stock aur dukaan khuli/band karna <a href="/admin">/admin</a> se hota hai.</p>
     </div>`;
-  body.scrollTop = scroll;
 }
 
 function ownerInput(e){
