@@ -774,7 +774,7 @@ let taps = 0, tapTimer;
 $("badge").addEventListener("click", () => {
   clearTimeout(tapTimer);
   tapTimer = setTimeout(() => taps = 0, 1500);
-  if(++taps === 5){ taps = 0; openOwner(); }
+  if(++taps === 5){ taps = 0; if(cfg.ownerOk) openOwner(); }
 });
 window.addEventListener("resize", () => { setChipsTop(); fitPoster(); });
 window.addEventListener("beforeunload", e => { if(dirty){ e.preventDefault(); e.returnValue = ""; } });
@@ -796,7 +796,7 @@ $("fName").value = customer.name || "";
 $("fPhone").value = customer.phone || "";
 $("fAddr").value = customer.address || "";
 renderAll();
-if(new URLSearchParams(location.search).has("owner")) openOwner();
+if(cfg.ownerOk) openOwner();
 </script>
 </body>
 </html>

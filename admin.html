@@ -19,7 +19,7 @@ input:focus,select:focus{outline:2px solid var(--v);border-color:var(--v)}
 h1,h2{font-family:Sora,system-ui,sans-serif}
 .wrap{max-width:760px;margin:0 auto;padding:0 12px}
 .top{background:linear-gradient(160deg,#6a2bf0,#34099b);color:#fff;padding:14px 0;position:sticky;top:0;z-index:10}
-.top .wrap{display:flex;align-items:center;gap:10px}
+.top .wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .top h1{font-size:17px;flex:1;min-width:0}.top small{display:block;font:500 12px "Plus Jakarta Sans",system-ui,sans-serif;opacity:.85}
 .pill{border:1.5px solid #ffffff66;color:#fff;border-radius:20px;padding:7px 13px;font-weight:700;font-size:13px;text-decoration:none}
 .box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 3px 0 #e6dcfb}
@@ -67,6 +67,7 @@ label{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}label inpu
   <div class="top"><div class="wrap">
     <h1><span id="shopName">Dukaan</span><small>Admin panel</small></h1>
     <a class="pill" href="/" target="_blank">Dukaan dekho</a>
+    <a class="pill" href="/admin/qr" target="_blank">QR poster</a>
     <button class="pill" id="logout">Logout</button>
   </div></div>
 

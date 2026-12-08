@@ -41,7 +41,8 @@ const current = () => ({
   items: state ? state.items : base.items,
 });
 const menu = () => ({ ...base, ...current() });
-function page() {
+function page(owner) {
+  if (owner) return dist.replace(CFG_RE, (a, o, c) => o + "\n" + JSON.stringify({ ...menu(), ownerOk: true }, null, 2).replace(/</g, "\\u003c") + "\n" + c);
   if (!cache) cache = dist.replace(CFG_RE, (a, o, c) => o + "\n" + JSON.stringify(menu(), null, 2).replace(/</g, "\\u003c") + "\n" + c);
   return cache;
 }
@@ -106,6 +107,7 @@ http.createServer(async (req, res) => {
         return send(res, 200, { ok: true }, "application/json", { "Set-Cookie": `admin=${mkToken()}; HttpOnly; SameSite=Strict; Path=/admin; Max-Age=${7 * 86400}${secure}` });
       }
       if (url === "/admin/logout" && req.method === "POST") return send(res, 200, { ok: true }, "application/json", { "Set-Cookie": "admin=; HttpOnly; SameSite=Strict; Path=/admin; Max-Age=0" });
+      if (url === "/admin/qr" && req.method === "GET") return authed(req) ? send(res, 200, page(true), "text/html") : (res.writeHead(302, { Location: "/admin" }), res.end());
       if (!authed(req)) return send(res, 401, { error: "login karo" });
       if (url === "/admin/api/state" && req.method === "GET") return send(res, 200, { shopName: base.shopName, ...current() });
       if (url === "/admin/api/state" && req.method === "PUT") {
