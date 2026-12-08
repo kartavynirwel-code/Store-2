@@ -43,23 +43,16 @@ const cfg = {
   storeLink: E.STORE_LINK || "", categories, items
 };
 
-const css = `
-.strip{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 2px;scrollbar-width:none;max-width:760px;margin:0 auto}
-.strip span{flex:0 0 auto;background:#fff;border:1.5px dashed var(--g);border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700;color:var(--gd)}
-.callfab{position:fixed;z-index:29;right:12px;bottom:calc(86px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--y);border:2px solid var(--gd);font-size:24px;display:flex;align-items:center;justify-content:center;text-decoration:none;box-shadow:0 4px 0 var(--gd)}
-.foot{text-align:center;padding:22px 14px 8px;color:var(--mut);font-size:13px;line-height:1.7}
-.foot b{display:block;font-family:var(--head);font-size:17px;color:var(--gd)}
-.foot a{color:var(--g);font-weight:800}`;
-const strip = `<div class="strip"><span>🛵 ${esc(cfg.deliveryTime)} mein delivery</span>${cfg.freeAbove ? `<span>🆓 ₹${cfg.freeAbove} se upar free delivery</span>` : ""}<span>💵 Cash / UPI</span><span>✅ Ghar jaisa bharosa</span></div>`;
-const foot = `<div class="foot"><b>${esc(cfg.shopName)}</b>📍 ${esc(cfg.area)}<br>📞 <a href="tel:+91${call}">${call}</a></div><a class="callfab" href="tel:+91${call}" aria-label="Dukaan ko call karo">📞</a>`;
+const strip = `<div class="strip wrap"><span>${esc(cfg.deliveryTime)} mein delivery</span>${cfg.freeAbove ? `<span>₹${cfg.freeAbove} se upar free delivery</span>` : ""}<span>Cash / UPI</span><span>Ghar jaisa bharosa</span></div>`;
+const callShown = call.replace(/(\d{5})(\d{5})/, "$1 $2");
+const foot = `<footer class="foot"><b>${esc(cfg.shopName)}</b>${esc(cfg.area)}<br>Call: <a href="tel:+91${call}">${callShown}</a><small>Order seedha WhatsApp par dukaan tak pahunchta hai.</small></footer><a class="callfab" href="tel:+91${call}" aria-label="Dukaan ko call karo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>`;
 
 let html = read(process.argv[2] || "template.html");
 const json = JSON.stringify(cfg, null, 2).replace(/</g, "\\u003c");
 const before = html;
 html = html
   .replace(/(<script type="application\/json" id="cfg">)[\s\S]*?(<\/script>)/, (a, o, c) => o + "\n" + json + "\n" + c)
-  .replace("</style>", () => css + "\n</style>")
-  .replace("</nav>", () => "</nav>\n" + strip)
+  .replace("</header>", () => strip + "\n</header>")
   .replace("</main>", () => "</main>\n" + foot);
 if (html === before) throw new Error("template.html mein cfg block nahi mila");
 fs.mkdirSync(path.join(__dirname, "dist"), { recursive: true });
