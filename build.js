@@ -43,7 +43,8 @@ const cfg = {
   storeLink: E.STORE_LINK || "", categories, items
 };
 
-const strip = `<div class="strip wrap"><span>${esc(cfg.deliveryTime)} mein delivery</span>${cfg.freeAbove ? `<span>₹${cfg.freeAbove} se upar free delivery</span>` : ""}<span>Cash / UPI</span><span>Ghar jaisa bharosa</span></div>`;
+const tick = [`${cfg.deliveryTime} mein delivery`, cfg.freeAbove ? `₹${cfg.freeAbove} se upar free delivery` : "", "Cash / UPI", "Ghar jaisa bharosa", "Roz taaza saamaan"].filter(Boolean).map(s => `<span>${esc(s)}</span>`).join("");
+const strip = `<div class="strip"><div class="track">${tick.repeat(8)}</div></div>`;
 const callShown = call.replace(/(\d{5})(\d{5})/, "$1 $2");
 const foot = `<footer class="foot"><b>${esc(cfg.shopName)}</b>${esc(cfg.area)}<br>Call: <a href="tel:+91${call}">${callShown}</a><small>Order seedha WhatsApp par dukaan tak pahunchta hai.</small></footer><a class="callfab" href="tel:+91${call}" aria-label="Dukaan ko call karo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></a>`;
 
@@ -52,7 +53,7 @@ const json = JSON.stringify(cfg, null, 2).replace(/</g, "\\u003c");
 const before = html;
 html = html
   .replace(/(<script type="application\/json" id="cfg">)[\s\S]*?(<\/script>)/, (a, o, c) => o + "\n" + json + "\n" + c)
-  .replace("</header>", () => strip + "\n</header>")
+  .replace('<header id="header">', () => strip + '\n<header id="header">')
   .replace("</main>", () => "</main>\n" + foot);
 if (html === before) throw new Error("template.html mein cfg block nahi mila");
 fs.mkdirSync(path.join(__dirname, "dist"), { recursive: true });
