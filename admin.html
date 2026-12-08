@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#34099b">
+<title>Dukaan Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--v:#5a24e0;--vd:#2b0f7a;--lime:#c6f432;--ink:#16102b;--mut:#6b6488;--line:#e4dcfa;--paper:#f6f3ff;--red:#c01847;--ok:#14803c}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Plus Jakarta Sans",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.4;padding-bottom:40px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+input,select{width:100%;padding:11px 12px;font-size:16px;border:1.5px solid var(--line);border-radius:10px;background:#fff}
+input:focus,select:focus{outline:2px solid var(--v);border-color:var(--v)}
+[hidden]{display:none!important}
+h1,h2{font-family:Sora,system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 12px}
+.top{background:linear-gradient(160deg,#6a2bf0,#34099b);color:#fff;padding:14px 0;position:sticky;top:0;z-index:10}
+.top .wrap{display:flex;align-items:center;gap:10px}
+.top h1{font-size:17px;flex:1;min-width:0}.top small{display:block;font:500 12px "Plus Jakarta Sans",system-ui,sans-serif;opacity:.85}
+.pill{border:1.5px solid #ffffff66;color:#fff;border-radius:20px;padding:7px 13px;font-weight:700;font-size:13px;text-decoration:none}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-top:12px;box-shadow:0 3px 0 #e6dcfb}
+.box h2{font-size:16px;margin-bottom:10px}
+.login{max-width:380px;margin:12vh auto 0}.login h1{font-size:24px;margin-bottom:4px}.login p{color:var(--mut);margin-bottom:14px;font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:12px;background:var(--v);color:#fff;font-weight:800;box-shadow:0 3px 0 var(--vd);margin-top:10px}
+.btn.lime{background:var(--lime);color:var(--ink);box-shadow:0 3px 0 #86a51a}
+.err{color:var(--red);font-weight:700;font-size:14px;margin-top:10px}
+.save{position:fixed;right:12px;bottom:12px;z-index:20;background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:9px 14px;border-radius:20px;opacity:0;transition:.2s}
+.save.on{opacity:1}.save.bad{background:var(--red)}
+.shop{display:flex;align-items:center;gap:12px}
+.shop b{font-size:17px;display:block}.shop span{font-size:13px;color:var(--mut)}
+.sw{position:relative;flex:0 0 auto;width:62px;height:36px;border-radius:20px;background:#d5cfe8;transition:.2s}
+.sw::after{content:"";position:absolute;top:4px;left:4px;width:28px;height:28px;border-radius:50%;background:#fff;box-shadow:0 2px 4px #0003;transition:.2s}
+.sw.on{background:var(--ok)}.sw.on::after{left:30px}.sw.red.on{background:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}label input,label select{margin-top:4px;color:var(--ink);font-weight:500}
+.tools{display:flex;gap:8px;margin-top:12px}
+.tools input{flex:1}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:0 12px;font-weight:700;font-size:13px}
+.chip.on{background:var(--red);border-color:var(--red);color:#fff}
+.cat{margin:18px 2px 8px;font:800 15px Sora,system-ui}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:8px}
+.row.out{background:#fff4f6;border-color:#f3c3cf}
+.em{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:24px}
+.nm{font-weight:700;font-size:14.5px;overflow-wrap:anywhere}.nm small{display:block;color:var(--mut);font-weight:500;font-size:12.5px}
+.nums{display:flex;gap:6px;margin-top:6px}.nums input{padding:6px 8px;font-size:14px;width:76px}
+.act{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.oos{font-size:11.5px;font-weight:800;color:var(--red);text-align:right}
+.del{color:var(--mut);font-size:12px;font-weight:700;text-decoration:underline}
+.count{color:var(--mut);font-size:13px;margin-top:10px}
+</style>
+</head>
+<body>
+
+<div id="loginV" class="wrap login" hidden>
+  <h1>Dukaan Admin 🔐</h1>
+  <p>Apna admin password daalo.</p>
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <button class="btn" id="loginBtn">Login</button>
+  <div class="err" id="loginErr"></div>
+</div>
+
+<div id="appV" hidden>
+  <div class="top"><div class="wrap">
+    <h1><span id="shopName">Dukaan</span><small>Admin panel</small></h1>
+    <a class="pill" href="/" target="_blank">Dukaan dekho</a>
+    <button class="pill" id="logout">Logout</button>
+  </div></div>
+
+  <div class="wrap">
+    <div class="box">
+      <div class="shop"><div style="flex:1"><b id="openTxt"></b><span>Band karoge to customer order nahi kar payega</span></div><button class="sw" id="openSw" aria-label="Dukaan khuli / band"></button></div>
+      <label style="margin-top:12px">Band hone par customer ko kya dikhana hai
+        <input id="closedMsg" maxlength="200" placeholder="Dukaan abhi band hai."></label>
+    </div>
+
+    <div class="box">
+      <h2>➕ Naya item jodo</h2>
+      <div class="grid2">
+        <label style="grid-column:1/-1">Naam *<input id="nName" maxlength="80" placeholder="Jaise: Amul Lassi"></label>
+        <label>Quantity / unit *<input id="nUnit" maxlength="30" placeholder="200 ml"></label>
+        <label>Emoji<input id="nEmoji" maxlength="8" placeholder="🥛"></label>
+        <label>Daam (₹) *<input id="nPrice" type="number" inputmode="decimal" min="0" placeholder="25"></label>
+        <label>MRP (₹) <input id="nMrp" type="number" inputmode="decimal" min="0" placeholder="30 (optional)"></label>
+        <label style="grid-column:1/-1">Category *<select id="nCat"></select></label>
+        <label id="nCatNewW" style="grid-column:1/-1" hidden>Nayi category ka naam<input id="nCatNew" maxlength="60" placeholder="🍨 Ice Cream"></label>
+        <label style="grid-column:1/-1">Photo link (optional)<input id="nPhoto" type="url" placeholder="https://..."></label>
+      </div>
+      <button class="btn lime" id="addBtn">Item jodo</button>
+      <div class="err" id="addErr"></div>
+    </div>
+
+    <div class="tools"><input id="find" type="search" placeholder="Item dhundo..."><button class="chip" id="oosOnly">Out of stock</button></div>
+    <div class="count" id="count"></div>
+    <div id="list"></div>
+  </div>
+</div>
+<div class="save" id="saveTag"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const PAL = ["#fff3d6","#e6f4ff","#ffe9d6","#fff0c2","#e8ecf5","#f3e8dc","#e3efff","#eaf8d8","#fde4ef","#e9defe"];
+let S = null, oosOnly = false, timer;
+
+async function api(method, url, body){
+  const r = await fetch(url, { method, headers: { "Content-Type": "application/json", "X-Admin": "1" }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok){ const e = new Error(j.error || "Error"); e.status = r.status; throw e; }
+  return j;
+}
+function tag(msg, bad){ const t = $("saveTag"); t.textContent = msg; t.className = "save on" + (bad ? " bad" : ""); clearTimeout(timer); if(!bad) timer = setTimeout(() => t.className = "save", 1600); }
+let saving = Promise.resolve();
+function save(){
+  tag("Save ho raha hai…");
+  saving = saving.then(() => api("PUT", "/admin/api/state", S)).then(() => tag("✓ Save ho gaya"), e => {
+    if(e.status === 401){ show(false); } else tag(e.message, true);
+  });
+}
+
+function show(loggedIn){ $("loginV").hidden = loggedIn; $("appV").hidden = !loggedIn; if(!loggedIn) $("pw").focus(); }
+async function boot(){
+  try { S = await api("GET", "/admin/api/state"); } catch { return show(false); }
+  show(true); $("shopName").textContent = S.shopName; render();
+}
+$("loginBtn").onclick = async () => {
+  $("loginErr").textContent = "";
+  try { await api("POST", "/admin/login", { password: $("pw").value }); $("pw").value = ""; boot(); }
+  catch(e){ $("loginErr").textContent = e.message; }
+};
+$("pw").onkeydown = e => { if(e.key === "Enter") $("loginBtn").click(); };
+$("logout").onclick = async () => { await api("POST", "/admin/logout").catch(() => {}); S = null; show(false); };
+
+function render(){
+  $("openSw").className = "sw red" + (S.closed ? " on" : "");
+  $("openTxt").textContent = S.closed ? "🔴 Dukaan band hai" : "🟢 Dukaan khuli hai";
+  $("closedMsg").value = S.closedMsg || "";
+  $("nCat").innerHTML = S.categories.map(c => `<option>${esc(c)}</option>`).join("") + `<option value="__new">➕ Nayi category…</option>`;
+  renderList();
+}
+function renderList(){
+  const q = $("find").value.trim().toLowerCase();
+  const out = S.items.filter(i => i.out).length;
+  $("oosOnly").textContent = `Out of stock (${out})`; $("oosOnly").classList.toggle("on", oosOnly);
+  let html = "", shown = 0;
+  for(const c of S.categories){
+    const list = S.items.filter(i => i.cat === c && (!q || i.name.toLowerCase().includes(q)) && (!oosOnly || i.out));
+    if(!list.length) continue; shown += list.length;
+    html += `<div class="cat">${esc(c)}</div>` + list.map(i => `
+      <div class="row ${i.out ? "out" : ""}" data-id="${esc(i.id)}">
+        <div class="em" style="background:${esc(i.bg)}">${esc(i.emoji)}</div>
+        <div><div class="nm">${esc(i.name)}<small>${esc(i.unit)}</small></div>
+          <div class="nums"><input type="number" inputmode="decimal" data-f="price" value="${i.price}" aria-label="Daam"><input type="number" inputmode="decimal" data-f="mrp" value="${i.mrp || ""}" placeholder="MRP" aria-label="MRP"></div></div>
+        <div class="act"><button class="sw red ${i.out ? "on" : ""}" data-oos aria-label="Out of stock"></button><div class="oos">${i.out ? "OUT OF STOCK" : "Stock mein"}</div><button class="del" data-del>Hatao</button></div>
+      </div>`).join("");
+  }
+  $("list").innerHTML = html || `<div class="box" style="text-align:center;color:#6b6488">Kuch nahi mila</div>`;
+  $("count").textContent = `${shown} item dikh rahe hain • kul ${S.items.length}`;
+}
+
+$("openSw").onclick = () => { S.closed = !S.closed; render(); save(); };
+$("closedMsg").onchange = () => { S.closedMsg = $("closedMsg").value; save(); };
+$("find").oninput = renderList;
+$("oosOnly").onclick = () => { oosOnly = !oosOnly; renderList(); };
+$("nCat").onchange = () => { $("nCatNewW").hidden = $("nCat").value !== "__new"; };
+
+$("list").onclick = e => {
+  const row = e.target.closest(".row"); if(!row) return;
+  const it = S.items.find(i => i.id === row.dataset.id);
+  if(e.target.closest("[data-oos]")){ it.out = !it.out; renderList(); save(); }
+  if(e.target.closest("[data-del]") && confirm(`"${it.name}" hata dein?`)){ S.items = S.items.filter(i => i !== it); S.categories = S.categories.filter(c => S.items.some(i => i.cat === c)); render(); save(); }
+};
+$("list").onchange = e => {
+  const f = e.target.dataset.f; if(!f) return;
+  const it = S.items.find(i => i.id === e.target.closest(".row").dataset.id), v = Number(e.target.value);
+  if(f === "price" && !(v > 0)){ e.target.value = it.price; return tag("Daam 0 se zyada hona chahiye", true); }
+  it[f] = v >= 0 ? v : 0; save();
+};
+
+$("addBtn").onclick = () => {
+  const err = m => $("addErr").textContent = m; err("");
+  let cat = $("nCat").value === "__new" ? $("nCatNew").value.trim() : $("nCat").value;
+  const name = $("nName").value.trim(), unit = $("nUnit").value.trim(), price = Number($("nPrice").value), mrp = Number($("nMrp").value) || 0;
+  if(!name) return err("Item ka naam likho"); if(!unit) return err("Quantity likho (jaise 500 g)");
+  if(!(price > 0)) return err("Daam likho"); if(mrp && mrp < price) return err("MRP daam se kam nahi ho sakta");
+  if(!cat) return err("Category chuno ya nayi likho");
+  const same = S.items.find(i => i.cat === cat);
+  if(!S.categories.includes(cat)) S.categories.push(cat);
+  S.items.push({ id: "n" + Date.now().toString(36), name, unit, price, mrp, cat, emoji: $("nEmoji").value.trim() || "🛒",
+    bg: same ? same.bg : PAL[S.categories.length % PAL.length], photo: $("nPhoto").value.trim(), out: false });
+  ["nName","nUnit","nEmoji","nPrice","nMrp","nPhoto","nCatNew"].forEach(i => $(i).value = "");
+  $("nCatNewW").hidden = true; render(); save(); tag("✓ Item jud gaya, save ho raha hai…");
+};
+boot();
+</script>
+</body>
+</html>

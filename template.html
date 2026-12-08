@@ -45,7 +45,7 @@ input:focus,textarea:focus,select:focus{outline:2px solid var(--indigo);border-c
 
 /* ---------- ticker + hero ---------- */
 .strip{background:var(--ink);color:#fff;overflow:hidden;white-space:nowrap;font-size:12.5px;font-weight:600;padding:8px 0}
-.strip .track{display:inline-flex;animation:tick 40s linear infinite}
+.strip .track{display:inline-flex;animation:tick 45s linear infinite;will-change:transform}
 .strip span{padding-right:38px}.strip span::before{content:"⚡";margin-right:8px}
 @keyframes tick{to{transform:translateX(-50%)}}
 header{position:relative;z-index:25;color:#fff;overflow:hidden;border-radius:0 0 30px 30px;background:radial-gradient(90% 120% at 100% 0,#ff3d8b 0,#0000 60%),linear-gradient(160deg,#6a2bf0,#34099b)}
@@ -64,7 +64,8 @@ header::before{content:"";position:absolute;inset:0;background-image:var(--dots)
 .status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--brass);animation:pulse 1.8s infinite}
 .status.off::before{background:#ff5a7a;animation:none}
 @keyframes pulse{0%{box-shadow:0 0 0 0 #c6f432aa}70%,100%{box-shadow:0 0 0 9px #c6f43200}}
-@media(prefers-reduced-motion:reduce){.strip .track,.status::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.status::before{animation:none}}
+.strip:hover .track{animation-play-state:paused}
 
 /* ---------- sticky search + tabs ---------- */
 .chips{position:sticky;top:0;z-index:19;background:#fffffff2;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
@@ -780,6 +781,15 @@ window.addEventListener("beforeunload", e => { if(dirty){ e.preventDefault(); e.
 if(window.ResizeObserver) new ResizeObserver(setChipsTop).observe($("header"));
 
 setInterval(() => { if(document.activeElement !== $("q") && cfg.items.length){ $("q").placeholder = `Dhundo "${cfg.items[Math.floor(Math.random() * cfg.items.length)].name}"`; } }, 2600);
+
+setInterval(async () => {
+  try {
+    const d = await (await fetch("/api/menu", { cache: "no-store" })).json();
+    if(!Array.isArray(d.items)) return;
+    const next = { ...cfg, closed: d.closed, closedMsg: d.closedMsg, categories: d.categories, items: d.items };
+    if(JSON.stringify(next) !== JSON.stringify(cfg)){ cfg = next; renderAll(); }
+  } catch {}
+}, 45000);
 
 const customer = load("customer") || {};
 $("fName").value = customer.name || "";
